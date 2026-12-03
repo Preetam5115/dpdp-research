@@ -85,6 +85,27 @@ for m, name in MODELS.items():
         hit = [bool(nums(gs) & set().union(*[cm.get(i, set()) for i in ids])) for gs, ids in zip(vg.gold_section, vg.retrieved_ids)]
         res["gold_in_top3"] = float(np.mean(hit))
         res["f1_test"] = paired(g.rename(columns={"pred_control": "ctl", "pred_tagged": "tag"}), "ctl", "tag")
+        # citation accuracy on violations detected in both conditions (as reported in Section V-E)
+        both = g[(g.label == "violating") & (g.pred_control == True) & (g.pred_tagged == True)].copy()  # noqa: E712
+        both["ok_c"] = [bool(nums((r or {}).get("dpdp_section")) & nums(gs)) for r, gs in zip(both.control, both.gold_section)]
+        both["ok_t"] = [bool(nums((r or {}).get("dpdp_section")) & nums(gs)) for r, gs in zip(both.tagged, both.gold_section)]
+        both["hit"] = [bool(nums(gs) & set().union(*[cm.get(i, set()) for i in ids])) for gs, ids in zip(both.gold_section, both.retrieved_ids)]
+        if kind == "A":   # one row per case: exact McNemar
+            b_, c_ = int((both.ok_c & ~both.ok_t).sum()), int((both.ok_t & ~both.ok_c).sum())
+            n_, k_ = b_ + c_, min(b_, c_)
+            import math
+            p_cit = min(1.0, 2 * sum(math.comb(n_, i) for i in range(k_ + 1)) / 2 ** n_) if n_ else 1.0
+        else:             # several rows per case: case-level sign-flip permutation on per-case mean difference
+            dd = (both.groupby("case_id").ok_t.mean() - both.groupby("case_id").ok_c.mean()).to_numpy()
+            prng = np.random.default_rng(7)
+            null = (prng.choice([-1, 1], size=(20000, len(dd))) * dd).mean(1)
+            p_cit = float((1 + (np.abs(null) >= abs(dd.mean()) - 1e-12).sum()) / 20001)
+        res["citation_detected_in_both"] = dict(n=len(both), control=float(both.ok_c.mean()), tagged=float(both.ok_t.mean()),
+                                                p=float(p_cit), tagged_when_gold_retrieved=float(both[both.hit].ok_t.mean()),
+                                                tagged_when_not_retrieved=float(both[~both.hit].ok_t.mean()))
+        cb = res["citation_detected_in_both"]
+        print(f"      detected in both (n={cb['n']}): citation {cb['control']:.3f} -> {cb['tagged']:.3f}, p={cb['p']:.2g}; "
+              f"labeled, gold retrieved {cb['tagged_when_gold_retrieved']:.2f} vs not {cb['tagged_when_not_retrieved']:.2f}")
         out[f"tagged/{m}/{kind}"] = res
         print(f"  {name} Config {kind}: citation accuracy control {res['control']['cite_acc']:.3f} (n={res['control']['n_detected']}) "
               f"-> tagged {res['tagged']['cite_acc']:.3f} (n={res['tagged']['n_detected']}) | "

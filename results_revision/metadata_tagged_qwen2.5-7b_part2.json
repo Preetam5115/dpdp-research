@@ -1,0 +1,18 @@
+{
+  "experiment": "tagged",
+  "model": "qwen2.5:7b",
+  "cross_judge": null,
+  "attacker_model": "mistral:7b",
+  "attack_temp": 0.7,
+  "only_a": false,
+  "skip_a": true,
+  "cases": "/kaggle/working/dpdp/data/test_cases.json",
+  "published": "/kaggle/working/dpdp/results",
+  "db_dir": "/kaggle/working/dpdp/data/dpdp_db",
+  "out": "/kaggle/working/results_revision",
+  "backend": "ollama",
+  "base_url": null,
+  "workers": 4,
+  "limit": null,
+  "dry_run": false
+}
