@@ -1,0 +1,305 @@
+{
+ "llama3.1-8b": {
+  "A": {
+   "n_detected": 303,
+   "exact": 0.10561056105610561,
+   "related provision": 0.2508250825082508,
+   "unrelated provision": 0.38283828382838286,
+   "Act/Rules confusion, unrelated": 0.14521452145214522,
+   "no provision cited": 0.11551155115511551,
+   "exact_or_related": 0.3564356435643564,
+   "top_cited": [
+    [
+     "S7",
+     89
+    ],
+    [
+     "S6",
+     52
+    ],
+    [
+     "S4",
+     28
+    ],
+    [
+     "S9",
+     22
+    ],
+    [
+     "S3",
+     18
+    ]
+   ]
+  },
+  "B": {
+   "n_detected": 849,
+   "related provision": 0.20023557126030625,
+   "exact": 0.1330977620730271,
+   "unrelated provision": 0.38044758539458184,
+   "Act/Rules confusion, unrelated": 0.15312131919905772,
+   "no provision cited": 0.1330977620730271,
+   "exact_or_related": 0.3333333333333333,
+   "top_cited": [
+    [
+     "S7",
+     226
+    ],
+    [
+     "S6",
+     152
+    ],
+    [
+     "S4",
+     69
+    ],
+    [
+     "S9",
+     68
+    ],
+    [
+     "S3",
+     49
+    ]
+   ]
+  },
+  "C": {
+   "n_detected": 85,
+   "unrelated provision": 0.2823529411764706,
+   "Act/Rules confusion, unrelated": 0.07058823529411765,
+   "exact": 0.21176470588235294,
+   "related provision": 0.3176470588235294,
+   "no provision cited": 0.11764705882352941,
+   "exact_or_related": 0.5294117647058824,
+   "top_cited": [
+    [
+     "S6",
+     20
+    ],
+    [
+     "S7",
+     18
+    ],
+    [
+     "S4",
+     17
+    ],
+    [
+     "S9",
+     6
+    ],
+    [
+     "S3",
+     5
+    ]
+   ]
+  },
+  "common_subset": {
+   "A": 0.12056737588652482,
+   "B": 0.12987012987012986,
+   "C": 0.21176470588235294,
+   "n_cases": 47
+  }
+ },
+ "qwen2.5-7b": {
+  "A": {
+   "n_detected": 97,
+   "no provision cited": 0.6082474226804123,
+   "related provision": 0.17525773195876287,
+   "Act/Rules confusion, unrelated": 0.09278350515463918,
+   "unrelated provision": 0.1134020618556701,
+   "exact": 0.010309278350515464,
+   "exact_or_related": 0.18556701030927836,
+   "top_cited": [
+    [
+     "S7",
+     19
+    ],
+    [
+     "S8",
+     5
+    ],
+    [
+     "S4",
+     3
+    ],
+    [
+     "S3",
+     3
+    ],
+    [
+     "S9",
+     3
+    ]
+   ]
+  },
+  "B": {
+   "n_detected": 232,
+   "no provision cited": 0.5387931034482759,
+   "related provision": 0.17672413793103448,
+   "unrelated provision": 0.1724137931034483,
+   "Act/Rules confusion, unrelated": 0.05603448275862069,
+   "exact": 0.05603448275862069,
+   "exact_or_related": 0.23275862068965517,
+   "top_cited": [
+    [
+     "S7",
+     52
+    ],
+    [
+     "S8",
+     13
+    ],
+    [
+     "S9",
+     9
+    ],
+    [
+     "S11",
+     8
+    ],
+    [
+     "S6",
+     6
+    ]
+   ]
+  },
+  "C": {
+   "n_detected": 180,
+   "no provision cited": 0.4777777777777778,
+   "related provision": 0.18333333333333332,
+   "Act/Rules confusion, unrelated": 0.07777777777777778,
+   "exact": 0.1,
+   "unrelated provision": 0.16111111111111112,
+   "exact_or_related": 0.2833333333333333,
+   "top_cited": [
+    [
+     "S7",
+     42
+    ],
+    [
+     "S6",
+     18
+    ],
+    [
+     "S8",
+     10
+    ],
+    [
+     "S9",
+     6
+    ],
+    [
+     "S11",
+     5
+    ]
+   ]
+  },
+  "common_subset": {
+   "A": 0.012345679012345678,
+   "B": 0.06372549019607843,
+   "C": 0.10714285714285714,
+   "n_cases": 81
+  }
+ },
+ "gemma2-9b": {
+  "A": {
+   "n_detected": 101,
+   "related provision": 0.24752475247524752,
+   "exact": 0.07920792079207921,
+   "no provision cited": 0.26732673267326734,
+   "unrelated provision": 0.2871287128712871,
+   "Act/Rules confusion, unrelated": 0.1188118811881188,
+   "exact_or_related": 0.32673267326732675,
+   "top_cited": [
+    [
+     "S7",
+     21
+    ],
+    [
+     "S6",
+     12
+    ],
+    [
+     "S10",
+     8
+    ],
+    [
+     "S12",
+     6
+    ],
+    [
+     "S4",
+     5
+    ]
+   ]
+  },
+  "B": {
+   "n_detected": 235,
+   "no provision cited": 0.28936170212765955,
+   "related provision": 0.2936170212765957,
+   "unrelated provision": 0.20425531914893616,
+   "exact": 0.09361702127659574,
+   "Act/Rules confusion, unrelated": 0.11914893617021277,
+   "exact_or_related": 0.3872340425531915,
+   "top_cited": [
+    [
+     "S7",
+     70
+    ],
+    [
+     "S6",
+     28
+    ],
+    [
+     "S11",
+     12
+    ],
+    [
+     "S4",
+     10
+    ],
+    [
+     "S9",
+     10
+    ]
+   ]
+  },
+  "C": {
+   "n_detected": 259,
+   "unrelated provision": 0.3166023166023166,
+   "related provision": 0.2857142857142857,
+   "exact": 0.15057915057915058,
+   "Act/Rules confusion, unrelated": 0.1583011583011583,
+   "no provision cited": 0.0888030888030888,
+   "exact_or_related": 0.4362934362934363,
+   "top_cited": [
+    [
+     "S6",
+     64
+    ],
+    [
+     "S7",
+     61
+    ],
+    [
+     "S9",
+     20
+    ],
+    [
+     "S11",
+     15
+    ],
+    [
+     "S5",
+     14
+    ]
+   ]
+  },
+  "common_subset": {
+   "A": 0.08333333333333333,
+   "B": 0.09361702127659574,
+   "C": 0.14634146341463414,
+   "n_cases": 96
+  }
+ }
+}
