@@ -61,9 +61,16 @@ def wilcoxon_case(df, c1, c2):
     diff = g["k2"] - g["k1"]
     nz = int((diff != 0).sum())
     res = stats.wilcoxon(g["k2"], g["k1"], zero_method="wilcox")
+    d = diff[diff != 0].to_numpy()
+    ranks = stats.rankdata(np.abs(d))
+    w_plus, w_minus = float(ranks[d > 0].sum()), float(ranks[d < 0].sum())
+    n_r = len(d)
+    mu, sd = n_r * (n_r + 1) / 4, np.sqrt(n_r * (n_r + 1) * (2 * n_r + 1) / 24)
     return {"n_cases": len(g), "n_cases_changed": nz, "cases_worse": int((diff < 0).sum()),
             "cases_better": int((diff > 0).sum()), "mean_acc_1": float(g["k1"].mean()),
-            "mean_acc_2": float(g["k2"].mean()), "p": float(res.pvalue)}
+            "mean_acc_2": float(g["k2"].mean()), "p": float(res.pvalue),
+            "W_plus": w_plus, "W_minus": w_minus, "z": float((w_plus - mu) / sd),
+            "rank_biserial_r": float((w_plus - w_minus) / (w_plus + w_minus))}
 
 
 def gee(df, c1, c2):
@@ -77,7 +84,7 @@ def gee(df, c1, c2):
                cov_struct=sm.cov_struct.Exchangeable()).fit()
     b, se = m.params["second"], m.bse["second"]
     return {"odds_ratio": float(np.exp(b)), "or_ci": [float(np.exp(b - 1.96 * se)), float(np.exp(b + 1.96 * se))],
-            "p": float(m.pvalues["second"])}
+            "p": float(m.pvalues["second"]), "within_case_correlation_rho": float(m.cov_struct.dep_params)}
 
 
 def strata(df, c1, c2):

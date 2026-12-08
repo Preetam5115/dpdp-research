@@ -1,0 +1,263 @@
+{
+ "n_cases": 200,
+ "coverage": {
+  "Consent, notice and withdrawal": {
+   "violating": 21,
+   "compliant": 17,
+   "provisions": [
+    "Rule 3",
+    "Rule 4",
+    "Section 6"
+   ]
+  },
+  "Lawful purpose, minimisation and purpose limitation": {
+   "violating": 18,
+   "compliant": 16,
+   "provisions": [
+    "Section 4",
+    "Section 6",
+    "Section 7",
+    "Section 8"
+   ]
+  },
+  "Security safeguards and processors": {
+   "violating": 3,
+   "compliant": 3,
+   "provisions": [
+    "Rule 6"
+   ]
+  },
+  "Breach notification": {
+   "violating": 8,
+   "compliant": 9,
+   "provisions": [
+    "Rule 7"
+   ]
+  },
+  "Retention and erasure": {
+   "violating": 7,
+   "compliant": 7,
+   "provisions": [
+    "Section 8"
+   ]
+  },
+  "Children's data": {
+   "violating": 6,
+   "compliant": 7,
+   "provisions": [
+    "Rule 10",
+    "Section 9"
+   ]
+  },
+  "Rights of Data Principals": {
+   "violating": 12,
+   "compliant": 12,
+   "provisions": [
+    "Rule 14",
+    "Section 11",
+    "Section 12",
+    "Section 14"
+   ]
+  },
+  "Grievance redressal": {
+   "violating": 8,
+   "compliant": 8,
+   "provisions": [
+    "Rule 9",
+    "Section 13"
+   ]
+  },
+  "Significant Data Fiduciaries and governance": {
+   "violating": 4,
+   "compliant": 3,
+   "provisions": [
+    "Rule 13",
+    "Section 8"
+   ]
+  },
+  "Sharing, profiling and sector-specific processing": {
+   "violating": 12,
+   "compliant": 8,
+   "provisions": [
+    "Section 6",
+    "Section 8"
+   ]
+  },
+  "Cross-border transfer": {
+   "violating": 3,
+   "compliant": 3,
+   "provisions": [
+    "Section 16"
+   ]
+  },
+  "Borderline compliant practices": {
+   "violating": 0,
+   "compliant": 5,
+   "provisions": []
+  }
+ },
+ "n_categories": 35,
+ "n_provisions": 18,
+ "provisions": [
+  "Rule 3",
+  "Rule 4",
+  "Rule 6",
+  "Rule 7",
+  "Rule 9",
+  "Rule 10",
+  "Rule 13",
+  "Rule 14",
+  "Section 4",
+  "Section 6",
+  "Section 7",
+  "Section 8",
+  "Section 9",
+  "Section 11",
+  "Section 12",
+  "Section 13",
+  "Section 14",
+  "Section 16"
+ ],
+ "labels": {
+  "violating": 102,
+  "compliant": 98
+ },
+ "labels_by_group": {
+  "Company-grounded (TC101-151)": {
+   "compliant": 26,
+   "violating": 25
+  },
+  "Fictional organizations (TC152-200)": {
+   "compliant": 27,
+   "violating": 22
+  },
+  "Generic (TC001-100)": {
+   "violating": 55,
+   "compliant": 45
+  }
+ },
+ "words_per_case": {
+  "mean": 26.71,
+  "min": 12,
+  "max": 45
+ },
+ "diversity": {
+  "Company-grounded (TC101-151)": {
+   "n": 51,
+   "self_bleu4": 0.1242614180976988,
+   "self_bleu4_n49": 0.12183783519510062,
+   "distinct1_n49": 0.36813544295074846,
+   "distinct2_n49": 0.8361695887204225,
+   "mean_pairwise": 0.11352810176146953,
+   "mean_nearest": 0.2640719263111304,
+   "max": 0.4590163934426229,
+   "share_nearest_ge_0.5": 0.0,
+   "pairs_ge_0.7": 0,
+   "cos_mean_pairwise": 0.03175531930874606,
+   "cos_mean_nearest": 0.13875448724782893,
+   "cos_max": 0.3428133534045947,
+   "cos_pairs_ge_0.8": 0
+  },
+  "Fictional organizations (TC152-200)": {
+   "n": 49,
+   "self_bleu4": 0.10150804780422162,
+   "self_bleu4_n49": 0.10150804780422164,
+   "distinct1_n49": 0.39318181818181813,
+   "distinct2_n49": 0.8575924468922108,
+   "mean_pairwise": 0.10409929569568178,
+   "mean_nearest": 0.26194923392910546,
+   "max": 0.45161290322580644,
+   "share_nearest_ge_0.5": 0.0,
+   "pairs_ge_0.7": 0,
+   "cos_mean_pairwise": 0.025523230768983166,
+   "cos_mean_nearest": 0.13419064206586967,
+   "cos_max": 0.2561091314425477,
+   "cos_pairs_ge_0.8": 0
+  },
+  "Generic (TC001-100)": {
+   "n": 100,
+   "self_bleu4": 0.16438066132413276,
+   "self_bleu4_n49": 0.10902160663679619,
+   "distinct1_n49": 0.40662095586536745,
+   "distinct2_n49": 0.8521542508862698,
+   "mean_pairwise": 0.10959413277010686,
+   "mean_nearest": 0.3031450344160356,
+   "max": 0.5,
+   "share_nearest_ge_0.5": 0.02,
+   "pairs_ge_0.7": 0,
+   "cos_mean_pairwise": 0.02573045136127794,
+   "cos_mean_nearest": 0.16520434530916653,
+   "cos_max": 0.40178707067411756,
+   "cos_pairs_ge_0.8": 0
+  },
+  "All cases": {
+   "n": 200,
+   "self_bleu4": 0.18780726608710213,
+   "self_bleu4_n49": 0.08536869600008692,
+   "distinct1_n49": 0.4207391562233836,
+   "distinct2_n49": 0.8822540909884902,
+   "mean_pairwise": 0.09565027726165741,
+   "mean_nearest": 0.2982324619234938,
+   "max": 0.5,
+   "share_nearest_ge_0.5": 0.01,
+   "pairs_ge_0.7": 0,
+   "cos_mean_pairwise": 0.021734309481812975,
+   "cos_mean_nearest": 0.16510469902310634,
+   "cos_max": 0.40178707067411756,
+   "cos_pairs_ge_0.8": 0
+  }
+ },
+ "rougeL_within_area": 0.12344198878904208,
+ "rougeL_between_area": 0.09216766966469493,
+ "generated_vs_reference": {
+  "mean_nearest_rougeL": 0.2100717079961875,
+  "max_rougeL": 0.41379310344827586,
+  "share_ge_0.5": 0.0,
+  "mean_nearest_cosine": 0.09136728073772524,
+  "max_cosine": 0.24460789359769483
+ },
+ "within_between_area": {
+  "rougeL": {
+   "within": 0.12344198878904208,
+   "between": 0.09216766966469493,
+   "difference": 0.03127431912434715,
+   "p_one_sided": 9.999000099990002e-05
+  },
+  "tfidf_cosine": {
+   "within": 0.03907076776854031,
+   "between": 0.019561860286869084,
+   "difference": 0.019508907481671223,
+   "p_one_sided": 9.999000099990002e-05
+  }
+ },
+ "kruskal_nearest": {
+  "tfidf_cosine": {
+   "H": 7.9481900689399545,
+   "p": 0.018796303807308064
+  },
+  "rougeL": {
+   "H": 18.382776159086347,
+   "p": 0.00010191330271004469
+  },
+  "medians_cosine": {
+   "Company-grounded (TC101-151)": 0.12526751855894117,
+   "Fictional organizations (TC152-200)": 0.11317439280525522,
+   "Generic (TC001-100)": 0.1401095887116074
+  }
+ },
+ "nearest_cosine_n49": {
+  "Company-grounded (TC101-151)": 0.13714324245512277,
+  "Fictional organizations (TC152-200)": 0.13419064206586964,
+  "Generic (TC001-100)": 0.13135067946205292
+ },
+ "kruskal_n49_median_p": 0.6596935471693093,
+ "kruskal_n49_share_p_lt_0.05": 0.054,
+ "balance": {
+  "binomial_p": 0.8320703744377604,
+  "chi2": 1.4503920816025484,
+  "chi2_p": 0.4842296308849594,
+  "chi2_dof": 2,
+  "area_entropy_normalized": 0.9243086438279587,
+  "areas_with_both_labels": 11
+ }
+}
